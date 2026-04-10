@@ -1,0 +1,276 @@
+/* ===== Navbar ===== */
+.navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    background: transparent;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #1f2937;
+    margin: 0;
+}
+
+/* ===== Menu ===== */
+.info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    width: 70%;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    color: #4b5563;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 14px;
+    transition: 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.navbar ul li a:hover {
+    background: #eef4ff;
+    color: #3b82f6;
+}
+
+.active {
+    background: #eef4ff;
+    color: #3b82f6 !important;
+}
+
+/* ===== Button ===== */
+.adminBtn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 22px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: #f59e0b;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.22);
+    transition: 0.2s ease;
+}
+
+.adminBtn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+}
+
+/* ===== Burger ===== */
+.burger {
+    display: none;
+    position: relative;
+    z-index: 1000;
+}
+
+.burgerBtn {
+    height: 48px;
+    width: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    transition: 0.2s;
+    position: relative;
+    z-index: 1001;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.burgerBtn:hover {
+    background: #f9fafb;
+}
+
+.burgerBtn p {
+    width: 22px;
+    height: 2px;
+    background: #3b82f6;
+    border-radius: 2px;
+    position: relative;
+    transition: 0.2s ease;
+}
+
+.burgerBtn p::before,
+.burgerBtn p::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    background: #3b82f6;
+    border-radius: 2px;
+    transition: 0.2s ease;
+}
+
+.burgerBtn p::before {
+    top: -7px;
+}
+
+.burgerBtn p::after {
+    top: 7px;
+}
+
+.close {
+    background: transparent !important;
+}
+
+.close::before {
+    top: 0 !important;
+    transform: rotate(45deg);
+}
+
+.close::after {
+    top: 0 !important;
+    transform: rotate(-45deg);
+}
+
+/* ===== Burger panel ===== */
+.burgerContent {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 82%;
+    max-width: 380px;
+    height: 100vh;
+    background: #ffffff;
+    padding: 90px 24px 24px;
+    animation: anime 0.25s ease-in-out;
+    z-index: 999;
+    box-shadow: -10px 0 30px rgba(15, 23, 42, 0.08);
+    border-top-left-radius: 24px;
+    border-bottom-left-radius: 24px;
+}
+
+.burgerContent ul {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+    padding: 0;
+    margin: 0;
+}
+
+.burgerContent ul li {
+    list-style: none;
+}
+
+.burgerContent ul li a {
+    display: block;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    padding: 14px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: 0.2s ease;
+    background: #f9fafb;
+}
+
+.burgerContent ul li a:hover {
+    background: #eef4ff;
+    color: #3b82f6;
+}
+
+.burgerContent ul li .active {
+    background: #eef4ff;
+    color: #3b82f6 !important;
+}
+
+.burgerContent .adminBtn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    background: #f59e0b;
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.22);
+}
+
+/* если где-то осталось */
+.workTime {
+    display: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1040px) {
+    .info {
+        width: auto;
+    }
+
+    .navbar ul {
+        gap: 6px;
+    }
+
+    .navbar ul li a {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 885px) {
+    .navbar {
+        padding: 18px 0;
+    }
+
+    .navbar h1 {
+        font-size: 24px;
+    }
+
+    .navbar ul {
+        display: none;
+    }
+
+    .adminBtn {
+        display: none;
+    }
+
+    .burger {
+        display: block;
+    }
+}
+
+/* ===== Animation ===== */
+@keyframes anime {
+    from {
+        transform: translateX(100%);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
