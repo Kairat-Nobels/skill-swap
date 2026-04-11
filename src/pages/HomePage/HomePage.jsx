@@ -1,59 +1,82 @@
 import styles from './homePage.module.css'
 import { NavLink } from 'react-router-dom'
-import { useEffect, useMemo } from 'react'
-import { useSelector } from 'react-redux'
+import { useEffect, useMemo, useState } from 'react'
 import Footer from '../../components/Footer/Footer'
+import { usersApi, reviewsApi, categoriesApi, getCurrentUser } from '../../api/mokky'
 
 function HomePage() {
-  const { users } = useSelector((state) => state.usersReducer || {})
-  const { reviews } = useSelector((state) => state.reviewsReducer || {})
+  const [users, setUsers] = useState([])
+  const [reviews, setReviews] = useState([])
+  const [categories, setCategories] = useState([])
+
+  const currentUser = getCurrentUser()
 
   useEffect(() => {
     window.scrollTo(0, 0)
+
+    const loadHomeData = async () => {
+      try {
+        const [usersData, reviewsData, categoriesData] = await Promise.all([
+          usersApi.getAll(),
+          reviewsApi.getAll(),
+          categoriesApi.getAll(),
+        ])
+
+        setUsers(Array.isArray(usersData) ? usersData : [])
+        setReviews(Array.isArray(reviewsData) ? reviewsData : [])
+        setCategories(Array.isArray(categoriesData) ? categoriesData : [])
+      } catch (error) {
+        console.error('Ошибка загрузки главной страницы:', error)
+        setUsers([])
+        setReviews([])
+        setCategories([])
+      }
+    }
+
+    loadHomeData()
   }, [])
 
   const popularUsers = useMemo(() => {
-    if (Array.isArray(users) && users.length) {
-      return users.slice(0, 3)
+    if (!users.length) return []
+
+    const usersWithRating = users.map((user) => {
+      const userReviews = reviews.filter(
+        (review) => String(review.userId) === String(user.id)
+      )
+
+      const averageRating = userReviews.length
+        ? (
+          userReviews.reduce(
+            (sum, review) => sum + Number(review.rating || 0),
+            0
+          ) / userReviews.length
+        ).toFixed(1)
+        : Number(user.rating || 0).toFixed(1)
+
+      return {
+        ...user,
+        rating: averageRating,
+      }
+    })
+
+    return usersWithRating
+      .filter((user) => user.name && user.title)
+      .sort((a, b) => Number(b.rating) - Number(a.rating))
+      .slice(0, 3)
+  }, [users, reviews])
+
+  const displayCategories = useMemo(() => {
+    const icons = ['💻', '🎨', '🗣️', '📈', '🎬', '📷', '📚', '✨']
+
+    if (categories.length) {
+      return categories.slice(0, 6).map((category, index) => ({
+        ...category,
+        icon: icons[index] || '✨',
+      }))
     }
 
-    return [
-      {
-        id: 1,
-        name: 'Артем Карпов',
-        title: 'Python & JavaScript Tutor',
-        image: 'https://randomuser.me/api/portraits/men/32.jpg',
-        rating: 4.8,
-        description: 'Помогаю студентам освоить Python, JavaScript и основы веб-разработки.',
-        tags: ['#программирование', '#python', '#javascript'],
-      },
-      {
-        id: 2,
-        name: 'Вика Лавкина',
-        title: 'UI/UX Designer',
-        image: 'https://randomuser.me/api/portraits/women/44.jpg',
-        rating: 4.7,
-        description: 'Обучу Figma, основам дизайна интерфейсов и созданию портфолио.',
-        tags: ['#figma', '#uiux', '#design'],
-      },
-      {
-        id: 3,
-        name: 'Виолет Ивашенко',
-        title: 'English Speaking Mentor',
-        image: 'https://randomuser.me/api/portraits/women/68.jpg',
-        rating: 4.9,
-        description: 'Помогаю подтянуть разговорный английский и подготовиться к интервью.',
-        tags: ['#english', '#speaking', '#interview'],
-      },
-    ]
-  }, [users])
-
-  const categories = [
-    { id: 1, name: 'Программирование', icon: '💻' },
-    { id: 2, name: 'Дизайн', icon: '🎨' },
-    { id: 3, name: 'Языки', icon: '🗣️' },
-    { id: 4, name: 'Маркетинг', icon: '📈' },
-  ]
+    return []
+  }, [categories])
 
   const features = [
     {
@@ -106,8 +129,11 @@ function HomePage() {
                 Начать сейчас
               </NavLink>
 
-              <NavLink to="/register" className={styles.heroBtnOutline}>
-                Регистрация
+              <NavLink
+                to={currentUser ? '/profile' : '/register'}
+                className={styles.heroBtnOutline}
+              >
+                {currentUser ? 'Мой профиль' : 'Регистрация'}
               </NavLink>
             </div>
           </div>
@@ -123,37 +149,58 @@ function HomePage() {
 
       <section className={styles.skillsPreview}>
         <div className={styles.sectionTop}>
-          <h2>Популярные навыки</h2>
+          <h2>Популярные пользователи</h2>
           <NavLink to="/skills">Смотреть все</NavLink>
         </div>
 
         <div className={styles.cardsGrid}>
-          {popularUsers.map((user) => (
-            <div key={user.id} className={styles.userCard}>
-              <div className={styles.userTop}>
-                <img src={user.image} alt={user.name} />
-                <div>
-                  <h3>{user.name}</h3>
-                  <p>{user.title}</p>
-                  <span>⭐ {user.rating}</span>
+          {popularUsers.length ? (
+            popularUsers.map((user) => (
+              <div key={user.id} className={styles.userCard}>
+                <div className={styles.userTop}>
+                  <img
+                    src={
+                      user.image ||
+                      'https://randomuser.me/api/portraits/lego/1.jpg'
+                    }
+                    alt={user.name}
+                  />
+                  <div>
+                    <h3>{user.name}</h3>
+                    <p>{user.title}</p>
+                    <span>⭐ {user.rating}</span>
+                  </div>
                 </div>
-              </div>
 
+                <div className={styles.userDescription}>
+                  {user.description || 'Описание пока не добавлено.'}
+                </div>
+
+                <div className={styles.tags}>
+                  {user.tags?.length ? (
+                    user.tags.map((tag, index) => (
+                      <span key={index}>
+                        {String(tag).startsWith('#') ? tag : `#${tag}`}
+                      </span>
+                    ))
+                  ) : (
+                    <span>#skills</span>
+                  )}
+                </div>
+
+                <NavLink to={`/users/${user.id}`} className={styles.cardBtn}>
+                  Подробнее
+                </NavLink>
+              </div>
+            ))
+          ) : (
+            <div className={styles.userCard}>
               <div className={styles.userDescription}>
-                {user.description}
+                Пока пользователей мало. Зарегистрируйся и заполни профиль,
+                чтобы попасть в каталог.
               </div>
-
-              <div className={styles.tags}>
-                {user.tags?.map((tag, index) => (
-                  <span key={index}>{tag}</span>
-                ))}
-              </div>
-
-              <NavLink to={`/users/${user.id}`} className={styles.cardBtn}>
-                Подробнее
-              </NavLink>
             </div>
-          ))}
+          )}
         </div>
       </section>
 
@@ -167,7 +214,7 @@ function HomePage() {
         </div>
 
         <div className={styles.categoriesGrid}>
-          {categories.map((category) => (
+          {displayCategories.map((category) => (
             <div key={category.id} className={styles.categoryCard}>
               <div className={styles.categoryIcon}>{category.icon}</div>
               <h3>{category.name}</h3>
@@ -206,8 +253,11 @@ function HomePage() {
             </p>
           </div>
 
-          <NavLink to="/register" className={styles.ctaBtn}>
-            Зарегистрироваться
+          <NavLink
+            to={currentUser ? '/profile' : '/register'}
+            className={styles.ctaBtn}
+          >
+            {currentUser ? 'Перейти в профиль' : 'Зарегистрироваться'}
           </NavLink>
         </div>
       </section>

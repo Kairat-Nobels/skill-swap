@@ -1,0 +1,177 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: #1f3556;
+}
+
+.head p {
+  margin: 10px 0 0;
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.countBox {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f8fbff;
+  border: 1px solid #dbe7f6;
+  color: #5b6b82;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.countBox span {
+  color: #3b82f6;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5edf7;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.05);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.top h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f3556;
+}
+
+.top p {
+  margin: 8px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.top p span {
+  color: #5d7fc0;
+  font-weight: 700;
+}
+
+.rating {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #fff8eb;
+  border: 1px solid #fde7b0;
+  color: #f59e0b;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.text {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #f9fbff;
+  border: 1px solid #eef3fa;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.deleteBtn {
+  min-width: 140px;
+  height: 48px;
+  border: none;
+  border-radius: 14px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(239, 68, 68, 0.18);
+  transition: 0.2s ease;
+}
+
+.deleteBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.emptyBox {
+  padding: 40px 24px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid #e5edf7;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.05);
+  text-align: center;
+}
+
+.emptyBox h3 {
+  margin: 0;
+  font-size: 28px;
+  color: #1f3556;
+  font-weight: 800;
+}
+
+.emptyBox p {
+  margin: 12px 0 0;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .head {
+    flex-direction: column;
+  }
+
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .head h2 {
+    font-size: 28px;
+  }
+
+  .card,
+  .emptyBox {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .deleteBtn {
+    width: 100%;
+  }
+}

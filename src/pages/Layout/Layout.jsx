@@ -1,12 +1,10 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import styles from './layout.module.css'
-import CameModal from '../../components/CameModal/CameModal'
 
 function Layout() {
-    const [modal, setModal] = useState(false)
     const [burger, setBurger] = useState(false)
-    const [isAuth, setIsAuth] = useState(!!localStorage.getItem('authUser'))
+    const [isAuth, setIsAuth] = useState(!!localStorage.getItem('currentUser'))
 
     const navigate = useNavigate()
 
@@ -20,7 +18,7 @@ function Layout() {
 
     useEffect(() => {
         const syncAuth = () => {
-            setIsAuth(!!localStorage.getItem('authUser'))
+            setIsAuth(!!localStorage.getItem('currentUser'))
         }
 
         window.addEventListener('storage', syncAuth)
@@ -32,24 +30,21 @@ function Layout() {
         }
     }, [])
 
-    const handleCabinetClick = (e) => {
-        e.preventDefault()
-        e.stopPropagation()
-
-        const authUser = localStorage.getItem('authUser')
+    const handleStartClick = () => {
+        const currentUser = localStorage.getItem('currentUser')
         const authRole = localStorage.getItem('authRole')
 
-        if (authUser && authRole === 'admin') {
+        if (currentUser && authRole === 'admin') {
             navigate('/admin')
             return
         }
 
-        if (authUser) {
+        if (currentUser) {
             navigate('/profile')
             return
         }
 
-        setModal(true)
+        navigate('/register')
     }
 
     return (
@@ -84,35 +79,40 @@ function Layout() {
                                     Каталог навыков
                                 </NavLink>
                             </li>
-                            <li>
-                                <NavLink
-                                    to="/login"
-                                    className={({ isActive }) =>
-                                        isActive ? styles.active : ''
-                                    }
-                                >
-                                    Вход
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink
-                                    to="/register"
-                                    className={({ isActive }) =>
-                                        isActive ? styles.active : ''
-                                    }
-                                >
-                                    Регистрация
-                                </NavLink>
-                            </li>
+
+                            {!isAuth && (
+                                <>
+                                    <li>
+                                        <NavLink
+                                            to="/login"
+                                            className={({ isActive }) =>
+                                                isActive ? styles.active : ''
+                                            }
+                                        >
+                                            Вход
+                                        </NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink
+                                            to="/register"
+                                            className={({ isActive }) =>
+                                                isActive ? styles.active : ''
+                                            }
+                                        >
+                                            Регистрация
+                                        </NavLink>
+                                    </li>
+                                </>
+                            )}
                         </ul>
 
                         <div>
                             <button
                                 type="button"
                                 className={styles.adminBtn}
-                                onClick={handleCabinetClick}
+                                onClick={handleStartClick}
                             >
-                                {isAuth ? 'Личный кабинет' : 'Начать сейчас'}
+                                {isAuth ? 'Перейти в профиль' : 'Начать сейчас'}
                             </button>
                         </div>
 
@@ -131,67 +131,52 @@ function Layout() {
                     <div className={styles.burgerContent}>
                         <ul>
                             <li>
-                                <NavLink
-                                    onClick={() => setBurger(false)}
-                                    to="/"
-                                    className={({ isActive }) =>
-                                        isActive ? styles.active : ''
-                                    }
-                                >
+                                <NavLink onClick={() => setBurger(false)} to="/">
                                     Главная
                                 </NavLink>
                             </li>
                             <li>
-                                <NavLink
-                                    onClick={() => setBurger(false)}
-                                    to="/skills"
-                                    className={({ isActive }) =>
-                                        isActive ? styles.active : ''
-                                    }
-                                >
+                                <NavLink onClick={() => setBurger(false)} to="/skills">
                                     Каталог навыков
                                 </NavLink>
                             </li>
-                            <li>
-                                <NavLink
-                                    onClick={() => setBurger(false)}
-                                    to="/login"
-                                    className={({ isActive }) =>
-                                        isActive ? styles.active : ''
-                                    }
-                                >
-                                    Вход
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink
-                                    onClick={() => setBurger(false)}
-                                    to="/register"
-                                    className={({ isActive }) =>
-                                        isActive ? styles.active : ''
-                                    }
-                                >
-                                    Регистрация
-                                </NavLink>
-                            </li>
+
+                            {!isAuth && (
+                                <>
+                                    <li>
+                                        <NavLink
+                                            onClick={() => setBurger(false)}
+                                            to="/login"
+                                        >
+                                            Вход
+                                        </NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink
+                                            onClick={() => setBurger(false)}
+                                            to="/register"
+                                        >
+                                            Регистрация
+                                        </NavLink>
+                                    </li>
+                                </>
+                            )}
 
                             <div>
                                 <button
                                     type="button"
                                     className={styles.adminBtn}
-                                    onClick={(e) => {
+                                    onClick={() => {
                                         setBurger(false)
-                                        handleCabinetClick(e)
+                                        handleStartClick()
                                     }}
                                 >
-                                    {isAuth ? 'Личный кабинет' : 'Начать сейчас'}
+                                    {isAuth ? 'Профиль' : 'Начать сейчас'}
                                 </button>
                             </div>
                         </ul>
                     </div>
                 )}
-
-                {modal && <CameModal setModal={setModal} />}
             </div>
 
             <div className="outlet">

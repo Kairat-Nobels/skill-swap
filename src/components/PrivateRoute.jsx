@@ -1,10 +1,21 @@
-// components/PrivateRoute.jsx
-import { useSelector } from "react-redux";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from 'react-router-dom'
+import { getToken, getCurrentUser } from '../api/mokky'
 
-function PrivateRoute({ children }) {
-  const valid = useSelector(state => state.adminReducer.valid);
-  return valid ? children : <Navigate to="/" />;
+function PrivateRoute({ children, adminOnly = false }) {
+  const location = useLocation()
+
+  const token = getToken()
+  const user = getCurrentUser()
+
+  if (!token || !user) {
+    return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  if (adminOnly && user.role !== 'admin') {
+    return <Navigate to="/" replace />
+  }
+
+  return children
 }
 
-export default PrivateRoute;
+export default PrivateRoute

@@ -1,58 +1,88 @@
-import React, { useEffect } from 'react';
-import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { Button } from 'rsuite';
-import styles from './adminLayout.module.css';
-import { useDispatch, useSelector } from 'react-redux';
-import { outAdmin } from '../../redux/slices/adminSlice';
+import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import styles from './adminLayout.module.css'
+import { clearAuthData } from '../../api/mokky'
 
 function AdminLayout() {
-  const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const { valid } = useSelector(state => state.adminReducer);
-  const location = useLocation();
+  const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
-    if (valid && location.pathname === '/admin') {
-      navigate('/admin/records');
+    if (location.pathname === '/admin') {
+      navigate('/admin/users')
     }
-  }, [valid, location.pathname, navigate]);
+  }, [location.pathname, navigate])
 
   const handleLogout = () => {
-    dispatch(outAdmin());
-    navigate('/');
-  };
-
-  if (!valid) {
-    return (
-      <div className={styles.notWelcome}>
-        <h2>Вы должны войти как администратор</h2>
-        <Button appearance="primary" onClick={handleLogout}>Выйти</Button>
-      </div>
-    );
+    clearAuthData()
+    navigate('/')
   }
 
   return (
-    <div className={styles.wrapper}>
-      <div className='container'>
-        <div className={styles.header}>
-          <button className={`adminBtn ${styles.backBtn}`} onClick={() => navigate('/')}>Главная</button>
-          <h2>Администратор</h2>
-          <button className='adminBtn red' appearance="ghost" onClick={handleLogout}>Выйти</button>
-        </div>
-        <div className={styles.navbar}>
-          <NavLink to="/admin/records" className={({ isActive }) => isActive ? styles.active : ''}>Заявки</NavLink>
-          <NavLink to="/admin/reviews" className={({ isActive }) => isActive ? styles.active : ''}>Отзывы</NavLink>
-          <NavLink to="/admin/services" className={({ isActive }) => isActive ? styles.active : ''}>Расписания</NavLink>
-          <NavLink to="/admin/staff" className={({ isActive }) => isActive ? styles.active : ''}>Учителя</NavLink>
-          <NavLink to="/admin/news" className={({ isActive }) => isActive ? styles.active : ''}>Новости</NavLink>
-          <NavLink to="/admin/umk" className={({ isActive }) => isActive ? styles.active : ''}>УМК</NavLink>
-        </div>
-        <div className={styles.content}>
-          <Outlet />
+    <section className={styles.adminSection}>
+      <div className="container">
+        <div className={styles.wrapper}>
+          <div className={styles.topBar}>
+            <div>
+              <p className={styles.badge}>SkillSwap Admin</p>
+              <h1>Административная панель</h1>
+            </div>
+
+            <div className={styles.actions}>
+              <button
+                className={styles.homeBtn}
+                onClick={() => navigate('/')}
+              >
+                На сайт
+              </button>
+
+              <button
+                className={styles.logoutBtn}
+                onClick={handleLogout}
+              >
+                Выйти
+              </button>
+            </div>
+          </div>
+
+          <div className={styles.layout}>
+            <aside className={styles.sidebar}>
+              <NavLink
+                to="/admin/users"
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                }
+              >
+                Пользователи
+              </NavLink>
+
+              <NavLink
+                to="/admin/categories"
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                }
+              >
+                Категории
+              </NavLink>
+
+              <NavLink
+                to="/admin/reviews"
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                }
+              >
+                Отзывы
+              </NavLink>
+            </aside>
+
+            <div className={styles.content}>
+              <Outlet />
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  );
+    </section>
+  )
 }
 
-export default AdminLayout;
+export default AdminLayout
