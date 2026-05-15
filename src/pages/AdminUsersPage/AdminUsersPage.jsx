@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
 import styles from './adminUsersPage.module.css'
 import { clearAuthData, getCurrentUser, usersApi } from '../../api/mokky'
+import DeleteModal from '../../components/DeleteModal/DeleteModal'
 
 function AdminUsersPage() {
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
+  const [deleteOpen, setDeleteOpen] = useState(false)
+
+  const [selectedUserId, setSelectedUserId] =
+    useState(null)
 
   const currentUser = getCurrentUser()
 
@@ -24,21 +29,34 @@ function AdminUsersPage() {
     loadUsers()
   }, [])
 
-  const handleDeleteUser = async (id) => {
-    const confirmed = window.confirm('Удалить этого пользователя?')
-    if (!confirmed) return
-
+  const handleDeleteUser = async () => {
     try {
-      await usersApi.remove(id)
+      await usersApi.remove(selectedUserId)
 
-      setUsers((prev) => prev.filter((user) => user.id !== id))
+      setUsers((prev) =>
+        prev.filter(
+          (user) =>
+            user.id !== selectedUserId
+        )
+      )
 
-      if (currentUser && String(currentUser.id) === String(id)) {
+      if (
+        currentUser &&
+        String(currentUser.id) ===
+        String(selectedUserId)
+      ) {
         clearAuthData()
       }
     } catch (error) {
-      console.error('Ошибка удаления пользователя:', error)
-      alert(error.message || 'Не удалось удалить пользователя')
+      console.error(
+        'Ошибка удаления пользователя:',
+        error
+      )
+
+      alert(
+        error.message ||
+        'Не удалось удалить пользователя'
+      )
     }
   }
 
@@ -126,7 +144,10 @@ function AdminUsersPage() {
                   {!isCurrentUser && (
                     <button
                       className={styles.deleteBtn}
-                      onClick={() => handleDeleteUser(user.id)}
+                      onClick={() => {
+                        setSelectedUserId(user.id)
+                        setDeleteOpen(true)
+                      }}
                     >
                       Удалить
                     </button>
@@ -144,6 +165,11 @@ function AdminUsersPage() {
           </p>
         </div>
       )}
+      <DeleteModal
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onDelete={handleDeleteUser}
+      />
     </div>
   )
 }

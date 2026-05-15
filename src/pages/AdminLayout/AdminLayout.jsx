@@ -1,10 +1,21 @@
-import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom'
+import {
+  NavLink,
+  Outlet,
+  useNavigate,
+  useLocation,
+} from 'react-router-dom'
+
 import { useEffect } from 'react'
+
 import styles from './adminLayout.module.css'
-import { clearAuthData } from '../../api/mokky'
+
+import {
+  clearAuthData,
+} from '../../api/mokky'
 
 function AdminLayout() {
   const navigate = useNavigate()
+
   const location = useLocation()
 
   useEffect(() => {
@@ -24,14 +35,21 @@ function AdminLayout() {
         <div className={styles.wrapper}>
           <div className={styles.topBar}>
             <div>
-              <p className={styles.badge}>SkillSwap Admin</p>
-              <h1>Административная панель</h1>
+              <p className={styles.badge}>
+                SkillSwap Admin
+              </p>
+
+              <h1>
+                Административная панель
+              </h1>
             </div>
 
             <div className={styles.actions}>
               <button
                 className={styles.homeBtn}
-                onClick={() => navigate('/')}
+                onClick={() =>
+                  navigate('/')
+                }
               >
                 На сайт
               </button>
@@ -49,8 +67,12 @@ function AdminLayout() {
             <aside className={styles.sidebar}>
               <NavLink
                 to="/admin/users"
-                className={({ isActive }) =>
-                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                className={({
+                  isActive,
+                }) =>
+                  isActive
+                    ? `${styles.link} ${styles.active}`
+                    : styles.link
                 }
               >
                 Пользователи
@@ -58,8 +80,12 @@ function AdminLayout() {
 
               <NavLink
                 to="/admin/categories"
-                className={({ isActive }) =>
-                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                className={({
+                  isActive,
+                }) =>
+                  isActive
+                    ? `${styles.link} ${styles.active}`
+                    : styles.link
                 }
               >
                 Категории
@@ -67,11 +93,28 @@ function AdminLayout() {
 
               <NavLink
                 to="/admin/reviews"
-                className={({ isActive }) =>
-                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                className={({
+                  isActive,
+                }) =>
+                  isActive
+                    ? `${styles.link} ${styles.active}`
+                    : styles.link
                 }
               >
                 Отзывы
+              </NavLink>
+
+              <NavLink
+                to="/admin/requests"
+                className={({
+                  isActive,
+                }) =>
+                  isActive
+                    ? `${styles.link} ${styles.active}`
+                    : styles.link
+                }
+              >
+                Запросы
               </NavLink>
             </aside>
 

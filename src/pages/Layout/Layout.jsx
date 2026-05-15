@@ -4,7 +4,9 @@ import styles from './layout.module.css'
 
 function Layout() {
     const [burger, setBurger] = useState(false)
-    const [isAuth, setIsAuth] = useState(!!localStorage.getItem('currentUser'))
+    const [isAuth, setIsAuth] = useState(
+        !!localStorage.getItem('currentUser')
+    )
 
     const navigate = useNavigate()
 
@@ -22,6 +24,7 @@ function Layout() {
         }
 
         window.addEventListener('storage', syncAuth)
+
         const interval = setInterval(syncAuth, 500)
 
         return () => {
@@ -69,6 +72,7 @@ function Layout() {
                                     Главная
                                 </NavLink>
                             </li>
+
                             <li>
                                 <NavLink
                                     to="/skills"
@@ -77,6 +81,17 @@ function Layout() {
                                     }
                                 >
                                     Каталог навыков
+                                </NavLink>
+                            </li>
+
+                            <li>
+                                <NavLink
+                                    to="/requests"
+                                    className={({ isActive }) =>
+                                        isActive ? styles.active : ''
+                                    }
+                                >
+                                    Обмен навыками
                                 </NavLink>
                             </li>
 
@@ -92,6 +107,7 @@ function Layout() {
                                             Вход
                                         </NavLink>
                                     </li>
+
                                     <li>
                                         <NavLink
                                             to="/register"
@@ -112,7 +128,9 @@ function Layout() {
                                 className={styles.adminBtn}
                                 onClick={handleStartClick}
                             >
-                                {isAuth ? 'Перейти в профиль' : 'Начать сейчас'}
+                                {isAuth
+                                    ? 'Перейти в профиль'
+                                    : 'Начать сейчас'}
                             </button>
                         </div>
 
@@ -131,13 +149,29 @@ function Layout() {
                     <div className={styles.burgerContent}>
                         <ul>
                             <li>
-                                <NavLink onClick={() => setBurger(false)} to="/">
+                                <NavLink
+                                    onClick={() => setBurger(false)}
+                                    to="/"
+                                >
                                     Главная
                                 </NavLink>
                             </li>
+
                             <li>
-                                <NavLink onClick={() => setBurger(false)} to="/skills">
+                                <NavLink
+                                    onClick={() => setBurger(false)}
+                                    to="/skills"
+                                >
                                     Каталог навыков
+                                </NavLink>
+                            </li>
+
+                            <li>
+                                <NavLink
+                                    onClick={() => setBurger(false)}
+                                    to="/requests"
+                                >
+                                    Обмен навыками
                                 </NavLink>
                             </li>
 
@@ -151,6 +185,7 @@ function Layout() {
                                             Вход
                                         </NavLink>
                                     </li>
+
                                     <li>
                                         <NavLink
                                             onClick={() => setBurger(false)}
@@ -171,7 +206,9 @@ function Layout() {
                                         handleStartClick()
                                     }}
                                 >
-                                    {isAuth ? 'Профиль' : 'Начать сейчас'}
+                                    {isAuth
+                                        ? 'Профиль'
+                                        : 'Начать сейчас'}
                                 </button>
                             </div>
                         </ul>

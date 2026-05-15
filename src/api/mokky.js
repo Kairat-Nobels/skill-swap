@@ -173,3 +173,27 @@ export const recalculateUserRating = async (userId) => {
 
     return updatedUser
 }
+
+export const requestsApi = {
+    getAll: async () => apiFetch('/requests'),
+
+    getById: async (id) =>
+        apiFetch(`/requests/${id}`),
+
+    create: async (payload) =>
+        apiFetch('/requests', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+        }),
+
+    update: async (id, payload) =>
+        apiFetch(`/requests/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify(payload),
+        }),
+
+    remove: async (id) =>
+        apiFetch(`/requests/${id}`, {
+            method: 'DELETE',
+        }),
+}

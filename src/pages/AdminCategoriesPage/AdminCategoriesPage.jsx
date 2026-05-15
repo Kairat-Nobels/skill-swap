@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
 import styles from './adminCategoriesPage.module.css'
 import { categoriesApi } from '../../api/mokky'
+import DeleteModal from '../../components/DeleteModal/DeleteModal'
 
 function AdminCategoriesPage() {
   const [categories, setCategories] = useState([])
   const [newCategory, setNewCategory] = useState('')
   const [loading, setLoading] = useState(true)
+  const [deleteOpen, setDeleteOpen] = useState(false)
 
+  const [selectedCategoryId, setSelectedCategoryId] =
+    useState(null)
   useEffect(() => {
     const loadCategories = async () => {
       try {
@@ -50,19 +54,24 @@ function AdminCategoriesPage() {
       alert(error.message || 'Ошибка при добавлении категории')
     }
   }
-
-  const handleDeleteCategory = async (id) => {
-    const confirmed = window.confirm('Удалить эту категорию?')
-    if (!confirmed) return
-
+  const handleDeleteCategory = async () => {
     try {
-      await categoriesApi.remove(id)
+      await categoriesApi.remove(
+        selectedCategoryId
+      )
 
       setCategories((prev) =>
-        prev.filter((category) => category.id !== id)
+        prev.filter(
+          (category) =>
+            category.id !==
+            selectedCategoryId
+        )
       )
     } catch (error) {
-      alert(error.message || 'Ошибка при удалении категории')
+      alert(
+        error.message ||
+        'Ошибка при удалении категории'
+      )
     }
   }
 
@@ -116,7 +125,10 @@ function AdminCategoriesPage() {
 
               <button
                 className={styles.deleteBtn}
-                onClick={() => handleDeleteCategory(category.id)}
+                onClick={() => {
+                  setSelectedCategoryId(category.id)
+                  setDeleteOpen(true)
+                }}
               >
                 Удалить
               </button>
@@ -129,6 +141,11 @@ function AdminCategoriesPage() {
           <p>Добавь первую категорию, чтобы начать наполнять платформу.</p>
         </div>
       )}
+      <DeleteModal
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onDelete={handleDeleteCategory}
+      />
     </div>
   )
 }

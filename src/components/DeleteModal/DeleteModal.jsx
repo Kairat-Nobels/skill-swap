@@ -1,5 +1,6 @@
 import React from 'react'
 import { Modal, Button } from 'rsuite'
+import 'rsuite/dist/rsuite.min.css'
 
 const DeleteModal = ({ onDelete, open, onClose }) => {
   const handleDelete = async () => {

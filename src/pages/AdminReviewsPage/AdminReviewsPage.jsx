@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
 import styles from './adminReviewsPage.module.css'
 import { recalculateUserRating, reviewsApi, usersApi } from '../../api/mokky'
+import DeleteModal from '../../components/DeleteModal/DeleteModal'
 
 function AdminReviewsPage() {
   const [reviews, setReviews] = useState([])
   const [users, setUsers] = useState([])
+  const [deleteOpen, setDeleteOpen] = useState(false)
+
+  const [selectedReview, setSelectedReview] =
+    useState(null)
 
   useEffect(() => {
     const loadData = async () => {
@@ -25,21 +30,27 @@ function AdminReviewsPage() {
     loadData()
   }, [])
 
-  const handleDeleteReview = async (review) => {
-    const confirmed = window.confirm('Удалить этот отзыв?')
-    if (!confirmed) return
+  const handleDeleteReview = async () => {
+    if (!selectedReview) return
 
     try {
-      await reviewsApi.remove(review.id)
+      await reviewsApi.remove(selectedReview.id)
 
-      // 🔥 пересчёт рейтинга
-      await recalculateUserRating(review.userId)
+      await recalculateUserRating(
+        selectedReview.userId
+      )
 
       setReviews((prev) =>
-        prev.filter((item) => item.id !== review.id)
+        prev.filter(
+          (item) =>
+            item.id !== selectedReview.id
+        )
       )
     } catch (error) {
-      alert(error.message || 'Ошибка удаления отзыва')
+      alert(
+        error.message ||
+        'Ошибка удаления отзыва'
+      )
     }
   }
 
@@ -89,7 +100,10 @@ function AdminReviewsPage() {
               <div className={styles.actions}>
                 <button
                   className={styles.deleteBtn}
-                  onClick={() => handleDeleteReview(review)}
+                  onClick={() => {
+                    setSelectedReview(review)
+                    setDeleteOpen(true)
+                  }}
                 >
                   Удалить
                 </button>
@@ -103,6 +117,11 @@ function AdminReviewsPage() {
           <p>Когда пользователи начнут оставлять отзывы, они появятся здесь.</p>
         </div>
       )}
+      <DeleteModal
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onDelete={handleDeleteReview}
+      />
     </div>
   )
 }

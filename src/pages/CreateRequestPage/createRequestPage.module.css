@@ -1,0 +1,276 @@
+.createSection {
+  min-height: 100vh;
+  padding: 30px 0 60px;
+  background: #f5f9ff;
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 30px;
+  align-items: center;
+}
+
+/* LEFT */
+
+.left {
+  padding-right: 20px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 14px;
+  border-radius: 999px;
+
+  background: rgba(30, 102, 208, 0.08);
+  color: #1e66d0;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+
+  margin-bottom: 22px;
+}
+
+.left h1 {
+  margin: 0;
+
+  font-size: 54px;
+  line-height: 1.15;
+  font-weight: 900;
+
+  color: #1f3556;
+}
+
+.left p {
+  margin-top: 24px;
+
+  max-width: 640px;
+
+  font-size: 18px;
+  line-height: 1.8;
+
+  color: #5f6b7a;
+}
+
+.imageBox {
+  margin-top: 40px;
+}
+
+.imageBox img {
+  width: 100%;
+  max-width: 600px;
+
+  border-radius: 30px;
+
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+/* RIGHT */
+
+.right {
+  width: 100%;
+}
+
+.formCard,
+.formCardLoading {
+  background: #fff;
+
+  border-radius: 30px;
+  padding: 36px;
+
+  border: 1px solid #e6edf7;
+
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+.formCardLoading {
+  text-align: center;
+}
+
+.formCard h2,
+.formCardLoading h2 {
+  margin: 0;
+
+  font-size: 34px;
+  font-weight: 900;
+
+  color: #1f3556;
+}
+
+.subText {
+  margin-top: 12px;
+
+  color: #7b8794;
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* FORM */
+
+.form {
+  margin-top: 28px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field label {
+  color: #1f3556;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.select {
+  width: 100%;
+
+  border: 1px solid #dbe7f6;
+  outline: none;
+
+  background: #f8fbff;
+
+  border-radius: 16px;
+
+  padding: 16px 18px;
+
+  font-size: 15px;
+  color: #1f3556;
+
+  transition: 0.2s ease;
+
+  resize: none;
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.field textarea {
+  min-height: 140px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.select:focus {
+  border-color: #1e66d0;
+  background: #fff;
+}
+
+/* ERROR */
+
+.error {
+  padding: 14px 16px;
+
+  border-radius: 14px;
+
+  background: #fff1f1;
+  border: 1px solid #ffcaca;
+
+  color: #dc2626;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* BUTTON */
+
+.submitBtn {
+  margin-top: 8px;
+
+  min-height: 56px;
+
+  border: none;
+  outline: none;
+  cursor: pointer;
+
+  border-radius: 16px;
+
+  background: linear-gradient(135deg,
+      #1e66d0 0%,
+      #3b82f6 100%);
+
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 800;
+
+  transition: 0.2s ease;
+
+  box-shadow: 0 18px 40px rgba(30, 102, 208, 0.22);
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .left {
+    padding-right: 0;
+  }
+
+  .imageBox img {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .createSection {
+    padding: 18px 0 40px;
+  }
+
+  .left h1 {
+    font-size: 38px;
+  }
+
+  .left p {
+    font-size: 16px;
+  }
+
+  .formCard,
+  .formCardLoading {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .formCard h2,
+  .formCardLoading h2 {
+    font-size: 28px;
+  }
+
+  .field input,
+  .field textarea,
+  .select {
+    padding: 14px 16px;
+  }
+
+  .submitBtn {
+    min-height: 52px;
+  }
+}
